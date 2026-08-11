@@ -1,0 +1,177 @@
+﻿@model CRM.Models.DashboardVM
+
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<style>
+    body {
+        background: #f5f7fb;
+    }
+
+    h3 {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card {
+        padding: 22px;
+        border-radius: 16px;
+        color: white;
+        transition: all 0.25s ease;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .stat-card h2 {
+            margin-top: 8px;
+            font-weight: 700;
+            font-size: 28px;
+        }
+
+    .stat-blue {
+        background: linear-gradient(135deg, #4e73df, #224abe);
+    }
+
+    .stat-gray {
+        background: linear-gradient(135deg, #6c757d, #495057);
+    }
+
+    .stat-yellow {
+        background: linear-gradient(135deg, #f6c23e, #dda20a);
+    }
+
+    .stat-red {
+        background: linear-gradient(135deg, #e74a3b, #be2617);
+    }
+
+    .stat-green {
+        background: linear-gradient(135deg, #1cc88a, #13855c);
+    }
+
+    .stat-dark {
+        background: linear-gradient(135deg, #343a40, #1d2124);
+    }
+
+    .section-card {
+        background: white;
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    .filter-box {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    canvas {
+        max-height: 260px;
+    }
+</style>
+
+<div class="container-fluid" style="padding-bottom:40px;">
+
+    <h3 class="mb-3">Dashboard</h3>
+
+    <!-- 🔥 DATE FILTER -->
+    <div class="filter-box d-flex gap-2 align-items-center">
+        <form method="get" class="d-flex gap-2 w-100">
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+            <button class="btn btn-dark">Apply</button>
+        </form>
+    </div>
+
+    <!-- LEADS -->
+    <div class="row mb-4">
+        <div class="col-md-3"><div class="stat-card stat-blue">Total Leads<h2>@ViewBag.TotalLeads</h2></div></div>
+        <div class="col-md-3"><div class="stat-card stat-gray">Cold Leads<h2>@ViewBag.ColdLeads</h2></div></div>
+        <div class="col-md-3"><div class="stat-card stat-yellow">Warm Leads<h2>@ViewBag.WarmLeads</h2></div></div>
+        <div class="col-md-3"><div class="stat-card stat-red">Hot Leads<h2>@ViewBag.HotLeads</h2></div></div>
+    </div>
+
+    <!-- SALES -->
+    <div class="row mb-4">
+        <div class="col-md-4"><div class="stat-card stat-green">Total Revenue<h2>₹ @ViewBag.TotalRevenue</h2></div></div>
+        <div class="col-md-4"><div class="stat-card stat-dark">Total Sales<h2>@ViewBag.TotalSales</h2></div></div>
+        <div class="col-md-4"><div class="stat-card stat-green">Today Revenue<h2>₹ @ViewBag.TodayRevenue</h2></div></div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="section-card">
+                <div class="section-title">Revenue</div>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="section-card">
+                <div class="section-title">Lead Status</div>
+                <canvas id="leadChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-title">Product Performance</div>
+        <canvas id="productChart"></canvas>
+    </div>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    new Chart(document.getElementById("revenueChart"), {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.RevenueLabels)),
+            datasets: [{
+                label: 'Revenue',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.RevenueValues)),
+                fill: true,
+                tension: 0.4
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("leadChart"), {
+        type: 'doughnut',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.LeadStatusLabels)),
+            datasets: [{
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.LeadStatusValues))
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("productChart"), {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ProductLabels)),
+            datasets: [{
+                label: 'Revenue',
+                data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ProductValues))
+            }]
+        }
+    });
+</script>

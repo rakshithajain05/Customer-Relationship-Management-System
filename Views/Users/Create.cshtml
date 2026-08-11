@@ -1,0 +1,289 @@
+﻿@model CRM.Models.User
+
+@{
+    ViewBag.Title = "Add User";
+}
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h3 class="fw-semibold mb-1">
+                            Add New User
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Create and manage CRM users/customer accounts
+                        </p>
+
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+
+                            <!-- USERNAME -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Username
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.Username,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter username"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- PASSWORD -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Password
+                                </label>
+
+                                @Html.PasswordFor(
+                                    m => m.Password,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter password"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- ROLE -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Role
+                                </label>
+
+                                @Html.DropDownListFor(
+                                    m => m.Role,
+                                    new List<SelectListItem>
+                                    {
+                                        new SelectListItem
+                                        {
+                                            Text = "Admin",
+                                            Value = "Admin"
+                                        },
+
+                                        new SelectListItem
+                                        {
+                                            Text = "User",
+                                            Value = "User"
+                                        }
+                                    },
+                                    "Select Role",
+                                    new { @class = "form-control" }
+                                )
+
+                            </div>
+
+                            <!-- STATUS -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Status
+                                </label>
+
+                                @Html.DropDownListFor(
+                                    m => m.Status,
+                                    new List<SelectListItem>
+                                    {
+                                        new SelectListItem
+                                        {
+                                            Text = "Active",
+                                            Value = "Active"
+                                        },
+
+                                        new SelectListItem
+                                        {
+                                            Text = "Inactive",
+                                            Value = "Inactive"
+                                        },
+
+                                        new SelectListItem
+                                        {
+                                            Text = "Premium",
+                                            Value = "Premium"
+                                        }
+                                    },
+                                    "Select Status",
+                                    new { @class = "form-control" }
+                                )
+
+                            </div>
+
+                            <!-- CUSTOMER ID -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Customer ID
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.CustomerId,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "CUS001"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- NAME -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Full Name
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.Name,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter full name"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- PHONE -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Phone
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.Phone,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter phone number"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- EMAIL -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Email
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.Email,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter email"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- PRODUCT -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Product
+                                </label>
+
+                                @Html.DropDownListFor(
+                                    m => m.ProductId,
+                                    (SelectList)ViewBag.Products,
+                                    "Select Product",
+                                    new { @class = "form-control" }
+                                )
+
+                            </div>
+
+                            <!-- JOIN DATE -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    Join Date
+                                </label>
+
+                                @Html.TextBoxFor(
+                                    m => m.JoinDate,
+                                    "{0:yyyy-MM-dd}",
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "date"
+                                    }
+                                )
+
+                            </div>
+
+                            <!-- NOTES -->
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Notes
+                                </label>
+
+                                @Html.TextAreaFor(
+                                    m => m.Notes,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        rows = 4,
+                                        placeholder = "Additional notes..."
+                                    }
+                                )
+
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Save User
+                            </button>
+
+                            <a href="@Url.Action("Index","Users")"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+</div>

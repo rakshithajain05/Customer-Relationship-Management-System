@@ -1,0 +1,193 @@
+﻿@model CRM.Models.Lead
+
+@{
+    ViewBag.Title = "Edit Lead";
+}
+
+<div class="container-fluid">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+
+                <h3 class="fw-semibold mb-1">
+                    Edit Lead
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Update lead information
+                </p>
+
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="row">
+
+                    <!-- CUSTOMER -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Customer Name
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.CustomerName,
+                            new
+                            {
+                                @class = "form-control"
+                            })
+
+                    </div>
+
+                    <!-- BUSINESS -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Business Type
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.BusinessType,
+                            new
+                            {
+                                @class = "form-control"
+                            })
+
+                    </div>
+
+                    <!-- PRODUCT -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Product
+                        </label>
+
+                        <select name="ProductId"
+                                class="form-control">
+
+                            @foreach (var product in ViewBag.Products)
+                            {
+                                <option value="@product.Id"
+                                        @(Model.ProductId == product.Id ? "selected" : "")>
+
+                                    @product.Name
+
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- AREA -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Area
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.Area,
+                            new
+                            {
+                                @class = "form-control"
+                            })
+
+                    </div>
+
+                    <!-- STATUS -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Status
+                        </label>
+
+                        <select name="Status"
+                                class="form-control">
+
+                            <option value="Cold"
+                                    @(Model.Status == "Cold" ? "selected" : "")>
+                                Cold
+                            </option>
+
+                            <option value="Warm"
+                                    @(Model.Status == "Warm" ? "selected" : "")>
+                                Warm
+                            </option>
+
+                            <option value="Hot"
+                                    @(Model.Status == "Hot" ? "selected" : "")>
+                                Hot
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- NEXT ACTION -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Next Action
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.NextAction,
+                            new
+                            {
+                                @class = "form-control"
+                            })
+
+                    </div>
+
+                    <!-- FOLLOWUP -->
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Next Follow-up Date
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.NextFollowUpDate,
+                            "{0:yyyy-MM-dd}",
+                            new
+                            {
+                                @class = "form-control",
+                                type = "date"
+                            })
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Update Lead
+
+                    </button>
+
+                    <a href="@Url.Action("Index","Leads")"
+                       class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

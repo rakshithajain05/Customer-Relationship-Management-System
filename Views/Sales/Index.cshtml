@@ -1,0 +1,28 @@
+﻿@model List<CRM.Models.Sale>
+
+    <div class="container mt-4">
+        <h3>Sales</h3>
+
+        <a href="@Url.Action("Create","Sales")" class="btn btn-primary mb-3">
+            + Add Sale
+        </a>
+
+        <table class="table">
+            <tr>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Lead.CustomerName</td>
+                    <td>@s.Product.Name</td>
+                    <td>@s.Amount</td>
+                    <td>@s.SaleDate.ToString("dd MMM yyyy")</td>
+                </tr>
+            }
+        </table>
+    </div>

@@ -1,0 +1,40 @@
+﻿@model List<CRM.Models.Activity>
+
+    @{
+        ViewBag.Title = "Activities";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <div class="container mt-4">
+
+        <h2 class="mb-3">Activity History</h2>
+
+        <a href="@Url.Action("Create","Activities", new { leadId = ViewBag.LeadId })"
+           class="btn btn-primary mb-3">
+            + Add Activity
+        </a>
+
+        <div class="card p-3 shadow-sm">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Details</th>
+                        <th>Next Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ActivityDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@item.Details</td>
+                            <td>@item.NextAction</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>

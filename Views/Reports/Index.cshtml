@@ -1,0 +1,224 @@
+﻿@model CRM.Models.ReportVM
+
+@{
+    ViewBag.Title = "Reports";
+}
+
+<style>
+    body {
+        background: #f6f8fb;
+    }
+
+    .card-clean {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        transition: 0.2s;
+    }
+
+        .card-clean:hover {
+            transform: translateY(-3px);
+        }
+
+    .stat {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    .stat-value {
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-size: 13px;
+        color: #999;
+        margin-bottom: 10px;
+        margin-top: 20px;
+    }
+
+    .status-badge {
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .overdue {
+        background: #ffe5e5;
+        color: #d9534f;
+    }
+
+    .today {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .upcoming {
+        background: #e7f1ff;
+        color: #0d6efd;
+    }
+
+    .filter-box {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .alert-box {
+        border-left: 4px solid #e74a3b;
+        background: #fff5f5;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <h3 class="mb-3">Reports</h3>
+
+    <!-- 🔥 FILTER + EXPORT -->
+    <div class="filter-box d-flex justify-content-between align-items-center">
+
+        <form method="get" class="d-flex gap-2">
+            <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+            <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+            <button class="btn btn-dark">Apply</button>
+        </form>
+
+        <a href="/Reports/Export" class="btn btn-success">
+            Export Excel
+        </a>
+
+    </div>
+
+    <!-- 🔥 ALERT -->
+    @if (Model.OverdueFollowUps > 0)
+    {
+        <div class="alert-box">
+            ⚠️ You have <strong>@Model.OverdueFollowUps</strong> overdue follow-ups.
+        </div>
+    }
+
+    <!-- 🔹 SUMMARY -->
+    <div class="section-title">Overview</div>
+    <div class="row">
+
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Total Leads</div>
+                <div class="stat-value">@Model.TotalLeads</div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Cold</div>
+                <div class="stat-value">@Model.ColdLeads</div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Warm</div>
+                <div class="stat-value">@Model.WarmLeads</div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Hot</div>
+                <div class="stat-value">@Model.HotLeads</div>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Overdue</div>
+                <div class="stat-value text-danger">@Model.OverdueFollowUps</div>
+            </div>
+        </div>
+
+        <!-- 🔥 SALES SUMMARY -->
+        <div class="col-md-2">
+            <div class="card-clean">
+                <div class="stat">Revenue</div>
+                <div class="stat-value text-success">₹ @ViewBag.TotalRevenue</div>
+                <small>@ViewBag.TotalSales sales</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 FOLLOW UPS -->
+    <div class="section-title">Follow-Ups</div>
+    <div class="card-clean">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Next Action</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.FollowUps)
+                {
+                    var cls = item.Status == "Overdue" ? "overdue"
+                            : item.Status == "Today" ? "today"
+                            : "upcoming";
+
+                    <tr>
+                        <td>@item.CustomerName</td>
+                        <td>@item.NextAction</td>
+                        <td>@item.Date</td>
+                        <td>
+                            <span class="status-badge @cls">
+                                @item.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 🔹 PRODUCT PERFORMANCE -->
+    <div class="section-title">Product Performance</div>
+    <div class="card-clean">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Performance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.ProductReports)
+                {
+                    var width = item.LeadCount * 20;
+
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>
+                            <div style="background:#eee;height:6px;border-radius:5px;">
+                                <div style="height:6px;background:#4e73df;width:@width%;border-radius:5px;"></div>
+                            </div>
+                            <small>@item.LeadCount</small>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

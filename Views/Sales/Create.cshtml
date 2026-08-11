@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "Add Sale";
+    var leads = ViewBag.Leads;
+    var products = ViewBag.Products;
+}
+
+<div class="container mt-4">
+    <h3>Add Sale</h3>
+
+    <form method="post">
+
+        <div class="mb-3">
+            <label>Customer</label>
+            <select name="LeadId" class="form-control">
+                @foreach (var l in leads)
+                {
+                    <option value="@l.Id">@l.CustomerName</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Product</label>
+            <select name="ProductId" class="form-control">
+                @foreach (var p in products)
+                {
+                    <option value="@p.Id">@p.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Amount</label>
+            <input type="number" name="Amount" class="form-control" required />
+        </div>
+
+        <button class="btn btn-success">Save Sale</button>
+
+    </form>
+</div>

@@ -1,0 +1,131 @@
+﻿@model List<CRM.Models.LeadViewModel>
+
+    @{
+        ViewBag.Title = "Leads";
+    }
+
+    <style>
+        .search-box {
+            max-width: 300px;
+        }
+
+        .lead-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .table th {
+            background: #1e1e2f;
+            color: white;
+        }
+
+        .table tbody tr {
+            transition: 0.2s;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f1f3f7;
+            }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .action-btns .btn {
+            margin-right: 5px;
+        }
+    </style>
+
+    <div class="container-fluid">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-semibold">Leads</h3>
+
+            <a href="@Url.Action("Create","Leads")" class="btn btn-primary">
+                + Add Lead
+            </a>
+        </div>
+
+        <!-- 🔍 SEARCH -->
+        <input type="text" id="searchInput" class="form-control search-box mb-3"
+               placeholder="Search leads..." />
+
+        <!-- 🔥 TABLE -->
+        <div class="lead-card">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Business</th>
+                        <th>Product</th>
+                        <th>Area</th>
+                        <th>Status</th>
+                        <th>Next Action</th>
+                        <th>Activities</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leadTable">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.CustomerName</td>
+                            <td>@item.BusinessType</td>
+
+                            <!-- 🔥 FIXED HERE -->
+                            <td>@item.ProductName</td>
+
+                            <td>@item.Area</td>
+
+                            <td>
+                                <span class="badge
+                                @(item.Status == "Hot" ? "bg-danger" :
+                                  item.Status == "Warm" ? "bg-warning text-dark" :
+                                  "bg-secondary")">
+                                    @item.Status
+                                </span>
+                            </td>
+
+                            <td>@item.NextAction</td>
+
+                            <td>
+                                <span class="badge bg-info">
+                                    @item.ActivityCount
+                                </span>
+                            </td>
+
+                            <td class="action-btns">
+                                <a href="@Url.Action("Index","Activities", new { leadId = item.Id })"
+                                   class="btn btn-sm btn-outline-primary">📋</a>
+
+                                <a href="@Url.Action("Edit","Leads", new { id = item.Id })"
+                                   class="btn btn-sm btn-warning">✏️</a>
+
+                                <a href="@Url.Action("Delete","Leads", new { id = item.Id })"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Delete this lead?')">🗑️</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#leadTable tr");
+
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(filter) ? "" : "none";
+            });
+        });
+    </script>
